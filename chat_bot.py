@@ -13,14 +13,14 @@ embedder = SentenceTransformer('all-MiniLM-L6-v2')
 
 
 db = mysql.connector.connect(
-  host = "gateway01.ap-northeast-1.prod.aws.tidbcloud.com",
-  port = 4000,
-  user = "4NZn257FBbgFDbD.root",
-  password = "9z0e2YAFZNC1SMCn",
-  database = "RAG",
-  ssl_ca = "./certs/isrgrootx1.pem",
-  ssl_verify_cert = True,
-  ssl_verify_identity = True
+    host=os.getenv("TIDB_HOST"),
+    port=int(os.getenv("TIDB_PORT", 4000)),
+    user=os.getenv("TIDB_USER"),
+    password=os.getenv("TIDB_PASSWORD"),
+    database=os.getenv("TIDB_DATABASE"),
+    ssl_ca=os.getenv("TIDB_SSL_CA"),
+    ssl_verify_cert=True,
+    ssl_verify_identity=True
 )
 
 def search_document(database,query,k_top=5):
